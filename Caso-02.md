@@ -10,7 +10,7 @@ Los recursos utilizados son:
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C2/tutorial/img/C2.png)
 
-> En la isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten). Se encuentran dos habitantes: A y B.
+> En la isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten) se encuentran dos habitantes: A y B.
 >
 > Y A dice: "Al menos uno de nosotros es escudero".
 
@@ -18,11 +18,11 @@ A continuación extraemos las ecuaciones lógicas derivadas del problema.
 
 ## Ecuaciones lógicas
 
-> En la isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten).
+> En la isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad y los escuderos siempre mienten)
 
 Los caballeros (1) siempre dicen la verdad (1) y los escuderos (0) siempre mienten (0).
 
-> Se encuentran dos habitantes: A y B.
+> se encuentran dos habitantes: A y B.
 
 Sabemos que tenemos dos "parámetros de entrada" A y B
 
@@ -104,7 +104,7 @@ Por lo tanto la solución (1, 0) es la única que existe y eso significa que **A
 
 En este segundo caso se ha analizado un problema en el que sólo uno de los habitantes dice una frase, pero ésta es suficiente para identificar a A y a B.
 
-Para visualizar mejor la lógica del problema se ha buscado una equivalencia trivial de P que simplifica el número de puertas lógicas utilizadas.
+Para optimizar la lógica del problema se ha buscado una equivalencia trivial de P que reduce el número de puertas lógicas necesarias.
 
 ## Autor
 
