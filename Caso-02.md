@@ -8,7 +8,7 @@ Los recursos utilizados son:
 
 ## Descripción del problema
 
-![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C2/tutorial/img/C2.jpg)
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C2/tutorial/img/C2.png)
 
 > En una isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten). Se encuentran dos habitantes: A y B.
 >
@@ -32,7 +32,7 @@ En este caso sólo habla A y dice la sentencia P igual a "Al menos uno de nosotr
 
 P = P'
 
-La frase P' se expresa a partir de A y B, ya que sólo será cierta si no se da el caso de que A y B sean caballeros (1), es decir, si no se da (A & B). Por lo tanto
+La frase P' se expresa a partir de A y B, ya que sólo será cierta si no se da el caso de que A y B sean caballeros (1), es decir, si no se da (A & B). Por lo tanto:
 
 P' = ¬(A & B)
 
@@ -90,13 +90,13 @@ Al sintetizar y descargar el circuito en la FPGA, se para automáticamente en la
 
 | A (LED0) | B (LED1) | S (LED7) |
 | - | - | - |
-| 1 | 0 | 1 | *
+| 1 | 0 | 1 |
 
 Al pulsar el botón Next llega al final sin obtener una nueva solución:
 
 | A (LED0) | B (LED1) | S (LED7) |
 | - | - | - |
-| 1 | 1 | 0 | (end)
+| 1 | 1 | 0 |
 
 Por lo tanto la solución (1, 0) es la única que existe y eso significa que **A es un caballero y B es un escudero**.
 
