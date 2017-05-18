@@ -8,7 +8,13 @@ El segundo paso es representar estas ecuaciones lógicas en un circuito digital 
 
 El último paso es añadir un **circuito de pruebas** que encuentre la solución, o soluciones, al problema planteado.
 
+Los recursos utilizados son:
+* La placa con FPGA [IceZUM Alhambra](https://github.com/fpgawars/icezum/wiki)
+* El editor de circuitos digitales [Icestudio 0.3](https://github.com/fpgawars/icestudio)
+
 ## Descripción del problema
+
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1.jpg)
 
 > En una isla viven dos tipos de habitantes: los _escuderos_ y los _caballeros_. Los caballeros siempre dicen la verdad, y los escuderos siempre mienten. Un día se encuentran dos habitantes: A y B. Y se produce la siguiente conversación:
 >
@@ -76,7 +82,7 @@ Como en el problema aparecen dos frases, deberemos introducir dos puertas XNOR. 
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/and.png)
 
-Para encontrar la solución o soluciones hay que validar que los resultados de las evaluaciones de las puertas XNOR sean correctos (1). Para validar que ambos resultados son 1 utilizamos una puerta AND, que sólo se activa a 1 si ambas entradas son 1.
+Para encontrar la solución o soluciones hay que validar que los resultados de las evaluaciones de las puertas XNOR sean correctos (1). Para validar que ambos resultados son 1 utilizamos una puerta AND, que **sólo se activa si ambas entradas son 1**.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-2.png)
 
@@ -84,7 +90,7 @@ Para encontrar la solución o soluciones hay que validar que los resultados de l
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/not.png)
 
-Como en las ecuaciones aparece el operador negación, deberemos utilizar la puerta NOT, que invierte el valor de la entrada, para describir dichas ecuaciones. Al aparecer dos veces, tendremos que incluir dos puertas NOT.
+Como en las ecuaciones aparece el operador negación, deberemos utilizar la puerta NOT, que **invierte el valor de la entrada**, para describir dichas ecuaciones. Al aparecer dos veces, tendremos que incluir dos puertas NOT.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-3.png)
 
@@ -115,6 +121,28 @@ Finalmente queda representar las ecuaciones mediante conexiones:
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-8.png)
 
 NOTA: se podría simplificar Q = ¬¬B = B, pero se deja como está para ser lo más fiel posible a la definición del problema.
+
+[Descargar circuito Final en Icestudio](https://github.com/Jesus89/logic-games/blob/master/FPGA/C1/C1.ice)
+
+## Solución
+
+Al sintetizar y descargar el circuito en la FPGA, se puede comprobar manualmente que el LED7 sólo se enciende cuando uno de los dos, pero no los dos botones, están pulsados.
+
+| A (LED0) | B (LED1) | S (LED7) |
+| - | - | - |
+| 0 | 0 | 0 |
+| 0 | 1 | 1 | *
+| 1 | 0 | 1 | *
+| 1 | 1 | 0 |
+
+Este es el comportamiento de una puerta lógica XOR, pero lo hemos deducido probando el circuito previamente sintetizado en la FPGA.
+
+Traduciendo la solución de nuevo al "lenguaje humano", existen dos soluciones posibles y son las siguientes:
+* A es un escudero y B un caballero
+* A es un caballero y B un escudero
+
+Pero con la información que tenemos **no podemos determinar qué son exactamente A y B, pero sabemos que son distintos**. Esta no es una solución muy espectacular pero nos ha servido para visualizar cómo convertir paso a paso un problema lógico en un circuito digital.
+
 
 
 
