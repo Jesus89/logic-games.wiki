@@ -64,37 +64,43 @@ Y ya hemos analizado el problema. Ahora llega el paso de representarlo en un cir
 
 ### Puerta XNOR
 
-La puerta XNOR representa el **comparador de igualdad**. La salida será 1 si las entradas son iguales entre sí (0-0 o 1-1). Esta puerta resulta de utilidad para analizar si es coherente el personaje con su frase, ya que como vimos anteriormente un caballero (1) sólo dirá frases verdadera (1) y un escudero (0) sólo dirá frases falsas (0).
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/xnor.png)
 
-[IMG]
+La puerta XNOR representa el **comparador de igualdad**. La salida será 1 si las entradas son iguales entre sí (0-0 o 1-1). Esta puerta resulta de utilidad para analizar si es coherente el personaje con su frase, ya que como vimos anteriormente un caballero (1) sólo dirá frases verdadera (1) y un escudero (0) sólo dirá frases falsas (0).
 
 Como en el problema aparecen dos frases, deberemos introducir dos puertas XNOR. Una para (A,P) y otra para (B,Q)
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-1.png)
 
 ### Puerta AND
 
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/and.png)
+
 Para encontrar la solución o soluciones hay que validar que los resultados de las evaluaciones de las puertas XNOR sean correctos (1). Para validar que ambos resultados son 1 utilizamos una puerta AND, que sólo se activa a 1 si ambas entradas son 1.
+
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-2.png)
 
 ### Puerta NOT
 
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/not.png)
+
 Como en las ecuaciones aparece el operador negación, deberemos utilizar la puerta NOT, que invierte el valor de la entrada, para describir dichas ecuaciones. Al aparecer dos veces, tendremos que incluir dos puertas NOT.
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-3.png)
 
 ### Entradas y salidas
 
 Las entradas del problema, como vimos anteriormente, son los parámetros A y B, que representarán posibles caballeros (1) o escuderos (0). Las conectaremos a los botones de la placa para probar manualmente las posibles combinaciones del problema.
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-4.png)
 
 Para visualizar las entradas las conectamos directamente con los LEDs. A en el LED0 y B en el LED1.
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-5.png)
 
 La señal de salida queremos que se active cuando la combinación de A y B genere una **solución válida**. Esta salida la conectamos al LED7.
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-6.png)
 
 ### Ecuaciones
 
@@ -102,11 +108,11 @@ Finalmente queda representar las ecuaciones mediante conexiones:
 
 **P = ¬B**
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-7.png)
 
 **Q = ¬P**
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-8.png)
 
 NOTA: se podría simplificar Q = ¬¬B = B, pero se deja como está para ser lo más fiel posible a la definición del problema.
 
