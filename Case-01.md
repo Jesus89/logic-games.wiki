@@ -126,6 +126,8 @@ NOTA: se podría simplificar Q = ¬¬B = B, pero se deja como está para ser lo 
 
 ## Solución
 
+[IMG]
+
 Al sintetizar y descargar el circuito en la FPGA, se puede comprobar manualmente que el LED7 sólo se enciende cuando uno de los dos, pero no los dos botones, están pulsados.
 
 | A (LED0) | B (LED1) | S (LED7) |
@@ -142,6 +144,41 @@ Traduciendo la solución de nuevo al "lenguaje humano", existen dos soluciones p
 * A es un caballero y B un escudero
 
 Pero con la información que tenemos **no podemos determinar qué son exactamente A y B, pero sabemos que son distintos**. Esta no es una solución muy espectacular pero nos ha servido para visualizar cómo convertir paso a paso un problema lógico en un circuito digital.
+
+## Circuito de pruebas
+
+Para automatizar el proceso de búsqueda de soluciones se ha implementado el siguiente circuito.
+
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1_TB.png)
+
+No entraremos en detalle sobre la implementación, pero sí en el comportamiento:
+* El circuito comprueba todas las soluciones utilizando un contador binario (00, 01, 10, 11) y se detiene cuando encuentra una solución o termina (llega a 11).
+* El contador funciona a la frecuencia de reloj, que en este caso son 12Mhz, es decir, evalua las 4 posibles soluciones en 0.33 micro segundos.
+* Si existen múltiples soluciones, al encontrar la 1ª el circuito se detiene. Para continuar la búsqueda de nuevas soluciones hay que pulsar el botón de Next (SW2).
+* La búsqueda se puede resetear mediante el Reset asíncrono (SW1).
+* Si modificamos el circuito para que no tenga soluciones el circuito finaliza con con el LED7 (S) apagado indicando que no se han encontrado soluciones.
+
+En el problema actual, al conectar el circuito se detiene en la primera solución. Al pulsar Next encuentra la siguiente solución. Si volvemos a pulsar Next se detiene al llegar al final del contador.
+
+[Descargar circuito de pruebas en Icestudio](https://github.com/Jesus89/logic-games/blob/master/FPGA/C1/C1_TB.ice)
+
+## Conclusiones
+
+Al recordar este tipo de problemas lógicos pensé en crear un programa que encontrara las soluciones, pero vi que era mucho más intuitivo e interesante crear un **circuito que encuentre soluciones** a problemas lógicos.
+
+Además esta forma es mucho más rápida y eficiente en ejecución que cualquier programa, en igualdad de frecuencia de reloj, ya que no requiere de un procesador que ejecute instrucciones, sino que se trata de un simple circuito secuencial.
+
+Os animo a investigar esta metodología con circuitos más complejos para ver hasta dónde se puede llegar, pero sobre todo para pasar un buen rato **pensando en hardware!**
+
+## Autor
+
+* [Jesús Arroyo Torrens](https://github.com/Jesus89)
+
+## Licencia
+
+[IMG]
+
+Licensed under [GPL 2.0](http://opensource.org/licenses/GPL-2.0) and [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
 
 
 
