@@ -72,7 +72,7 @@ Y ya hemos analizado el problema. Ahora llega el paso de representarlo en un cir
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/xnor.png)
 
-La puerta XNOR representa el **comparador de igualdad**. La salida será 1 si las entradas son iguales entre sí (0-0 o 1-1). Esta puerta resulta de utilidad para analizar si es coherente el personaje con su frase, ya que como vimos anteriormente un caballero (1) sólo dirá frases verdadera (1) y un escudero (0) sólo dirá frases falsas (0).
+La puerta XNOR representa el **comparador de igualdad**. La salida será 1 si las entradas son iguales entre sí (0-0 o 1-1). Esta puerta resulta de utilidad para analizar si es coherente el personaje con su frase, ya que como vimos anteriormente un caballero (1) sólo dirá frases verdaderas (1) y un escudero (0) sólo dirá frases falsas (0).
 
 Como en el problema aparecen dos frases, deberemos introducir dos puertas XNOR. Una para (A,P) y otra para (B,Q)
 
@@ -126,7 +126,7 @@ NOTA: se podría simplificar Q = ¬¬B = B, pero se deja como está para ser lo 
 
 ## Solución
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-icezum.png)
 
 Al sintetizar y descargar el circuito en la FPGA, se puede comprobar manualmente que el LED7 sólo se enciende cuando uno de los dos, pero no los dos botones, están pulsados.
 
@@ -156,7 +156,7 @@ No entraremos en detalle sobre la implementación, pero sí en el comportamiento
 * El contador funciona a la frecuencia de reloj, que en este caso son 12Mhz, es decir, evalua las 4 posibles soluciones en 0.33 micro segundos.
 * Si existen múltiples soluciones, al encontrar la 1ª el circuito se detiene. Para continuar la búsqueda de nuevas soluciones hay que pulsar el botón de Next (SW2).
 * La búsqueda se puede resetear mediante el Reset asíncrono (SW1).
-* Si modificamos el circuito para que no tenga soluciones el circuito finaliza con con el LED7 (S) apagado indicando que no se han encontrado soluciones.
+* Si modificamos el circuito para que no tenga soluciones el circuito finaliza con el LED7 (S) apagado indicando que no se han encontrado soluciones.
 
 En el problema actual, al conectar el circuito se detiene en la primera solución. Al pulsar Next encuentra la siguiente solución. Si volvemos a pulsar Next se detiene al llegar al final del contador.
 
@@ -176,9 +176,9 @@ Os animo a investigar esta metodología con circuitos más complejos para ver ha
 
 ## Licencia
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/blob/master/docs/attribution-share-alike-creative-commons-license.png)
 
-Licensed under [GPL 2.0](http://opensource.org/licenses/GPL-2.0) and [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
+[GPL 2.0](http://opensource.org/licenses/GPL-2.0) and [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
 
 
 
