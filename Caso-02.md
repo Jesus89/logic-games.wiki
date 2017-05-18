@@ -10,7 +10,7 @@ Los recursos utilizados son:
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C2/tutorial/img/C2.png)
 
-> En una isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten). Se encuentran dos habitantes: A y B.
+> En la isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten). Se encuentran dos habitantes: A y B.
 >
 > Y A dice: "Al menos uno de nosotros es escudero".
 
@@ -18,7 +18,7 @@ A continuación extraemos las ecuaciones lógicas derivadas del problema.
 
 ## Ecuaciones lógicas
 
-> En una isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten).
+> En la isla de los _escuderos_ y los _caballeros_ (los caballeros siempre dicen la verdad, y los escuderos siempre mienten).
 
 Los caballeros (1) siempre dicen la verdad (1) y los escuderos (0) siempre mienten (0).
 
@@ -28,11 +28,11 @@ Sabemos que tenemos dos "parámetros de entrada" A y B
 
 > Y A dice: "Al menos uno de nosotros es escudero".
 
-En este caso sólo habla A y dice la sentencia P igual a "Al menos uno de nosotros es escudero". Podemos simplificar P con la siguiente equivalencia P': "No hay dos caballeros". Esta equivalencia es trivial ya que si P es cierto es implosible que no se dé P'.
+En este caso sólo habla A y dice la sentencia P igual a "Al menos uno de nosotros es escudero". Podemos simplificar P con la siguiente equivalencia trivial P': "No hay dos caballeros".
 
 P = P'
 
-La frase P' se expresa a partir de A y B, ya que sólo será cierta si no se da el caso de que A y B sean caballeros (1), es decir, si no se da (A & B). Por lo tanto:
+La frase P' se expresa a partir de A y B, ya que sólo será cierta si no se da el caso de que A y B sean caballeros (1) simultáneamente, es decir, si no se da (A & B). Por lo tanto:
 
 P' = ¬(A & B)
 
@@ -44,7 +44,7 @@ Con estas ecuaciones vamos a representar el circuito digital correspondiente.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/Gates/img/xnor.png)
 
-La puerta XNOR representa el **comparador de igualdad**. Como en el caso anterior se utilizará para verificar que el personaje es coherente con su frase, es decir que un caballero (1) sólo dirá frases verdaderas (1) y un escudero (0) sólo dirá frases falsas (0).
+La puerta XNOR representa el comparador de igualdad. Como en el caso anterior se utilizará para verificar que el personaje es coherente con su frase, es decir que un caballero (1) sólo dirá frases verdaderas (1) y un escudero (0) sólo dirá frases falsas (0).
 
 Como sólo aparece una frase se utiliza una puerta XNOR para (A,P).
 
@@ -102,7 +102,7 @@ Por lo tanto la solución (1, 0) es la única que existe y eso significa que **A
 
 ## Conclusiones
 
-En este segundo caso se ha analizado un problema en el que sólo uno de los habitantes dice una frase, pero ésta es suficiente como para identificar a A y a B.
+En este segundo caso se ha analizado un problema en el que sólo uno de los habitantes dice una frase, pero ésta es suficiente para identificar a A y a B.
 
 Para visualizar mejor la lógica del problema se ha buscado una equivalencia trivial de P que simplifica el número de puertas lógicas utilizadas.
 
