@@ -70,17 +70,17 @@ Y ya hemos analizado el problema. Ahora llega el paso de representarlo en un cir
 
 ### Puerta XNOR
 
-![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/xnor.png)
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/Gates/img/xnor.png)
 
 La puerta XNOR representa el **comparador de igualdad**. La salida será 1 si las entradas son iguales entre sí (0-0 o 1-1). Esta puerta resulta de utilidad para analizar si es coherente el personaje con su frase, ya que como vimos anteriormente un caballero (1) sólo dirá frases verdaderas (1) y un escudero (0) sólo dirá frases falsas (0).
 
-Como en el problema aparecen dos frases, deberemos introducir dos puertas XNOR. Una para (A,P) y otra para (B,Q)
+Como en el problema aparecen dos frases, deberemos introducir dos puertas XNOR. Una para (A,P) y otra para (Q,B)
 
 ![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1-1.png)
 
 ### Puerta AND
 
-![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/and.png)
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/Gates/img/and.png)
 
 Para encontrar la solución o soluciones hay que validar que los resultados de las evaluaciones de las puertas XNOR sean correctos (1). Para validar que ambos resultados son 1 utilizamos una puerta AND, que **sólo se activa si ambas entradas son 1**.
 
@@ -88,7 +88,7 @@ Para encontrar la solución o soluciones hay que validar que los resultados de l
 
 ### Puerta NOT
 
-![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/not.png)
+![](https://github.com/Jesus89/logic-games/raw/master/FPGA/Gates/img/not.png)
 
 Como en las ecuaciones aparece el operador negación, deberemos utilizar la puerta NOT, que **invierte el valor de la entrada**, para describir dichas ecuaciones. Al aparecer dos veces, tendremos que incluir dos puertas NOT.
 
@@ -143,7 +143,7 @@ Traduciendo la solución de nuevo al "lenguaje humano", existen dos soluciones p
 * A es un escudero y B un caballero
 * A es un caballero y B un escudero
 
-Pero con la información que tenemos **no podemos determinar qué son exactamente A y B, pero sabemos que son distintos**. Esta no es una solución muy espectacular pero nos ha servido para visualizar cómo convertir paso a paso un problema lógico en un circuito digital.
+Con la información que tenemos **no podemos determinar qué son exactamente A y B, pero sabemos que son distintos**. Esta no es una solución muy espectacular pero nos ha servido para visualizar cómo convertir paso a paso un problema lógico en un circuito digital.
 
 ## Circuito de pruebas
 
