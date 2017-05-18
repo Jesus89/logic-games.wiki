@@ -62,6 +62,56 @@ Y ya hemos analizado el problema. Ahora llega el paso de representarlo en un cir
 
 ## Puertas lógicas
 
+### Puerta XNOR
+
+La puerta XNOR representa el **comparador de igualdad**. La salida será 1 si las entradas son iguales entre sí (0-0 o 1-1). Esta puerta resulta de utilidad para analizar si es coherente el personaje con su frase, ya que como vimos anteriormente un caballero (1) sólo dirá frases verdadera (1) y un escudero (0) sólo dirá frases falsas (0).
+
+[IMG]
+
+Como en el problema aparecen dos frases, deberemos introducir dos puertas XNOR. Una para (A,P) y otra para (B,Q)
+
+[IMG]
+
+### Puerta AND
+
+Para encontrar la solución o soluciones hay que validar que los resultados de las evaluaciones de las puertas XNOR sean correctos (1). Para validar que ambos resultados son 1 utilizamos una puerta AND, que sólo se activa a 1 si ambas entradas son 1.
+
+### Puerta NOT
+
+Como en las ecuaciones aparece el operador negación, deberemos utilizar la puerta NOT, que invierte el valor de la entrada, para describir dichas ecuaciones. Al aparecer dos veces, tendremos que incluir dos puertas NOT.
+
+[IMG]
+
+### Entradas y salidas
+
+Las entradas del problema, como vimos anteriormente, son los parámetros A y B, que representarán posibles caballeros (1) o escuderos (0). Las conectaremos a los botones de la placa para probar manualmente las posibles combinaciones del problema.
+
+[IMG]
+
+Para visualizar las entradas las conectamos directamente con los LEDs. A en el LED0 y B en el LED1.
+
+[IMG]
+
+La señal de salida queremos que se active cuando la combinación de A y B genere una **solución válida**. Esta salida la conectamos al LED7.
+
+[IMG]
+
+### Ecuaciones
+
+Finalmente queda representar las ecuaciones mediante conexiones:
+
+**P = ¬B**
+
+[IMG]
+
+**Q = ¬P**
+
+[IMG]
+
+NOTA: se podría simplificar Q = ¬¬B = B, pero se deja como está para ser lo más fiel posible a la definición del problema.
+
+
+
 
 
 
