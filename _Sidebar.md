@@ -1,5 +1,6 @@
 [[Inicio|Home]]
 
 ## Caballeros y escuderos
-[[Introducción|knights-and-knaves-0]]
-[[Juego 0|knights-and-knaves-1]]
+[[Introducción|caballeros-y-escuderos:-introducción]]
+
+[[Caso 0|caballeros-y-escuderos:-caso-0]]
