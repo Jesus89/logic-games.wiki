@@ -2,7 +2,9 @@
 
 > ### En la isla de los caballeros y los escuderos se encuentran dos habitantes: A y B.<br>A dice «B es un escudero». ¿Qué podemos determinar?
 
-![](https://github.com/Jesus89/logic-games/raw/master/FPGA/C1/tutorial/img/C1.jpg)
+<br>
+
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0.png)
 
 ## Descripción formal
 
@@ -38,35 +40,36 @@ Vamos a construir un circuito digital que represente las ecuaciones de la descri
 
 En el problema tenemos dos entradas (personajes) representados por **A y B**. Vamos a añadir estas entradas y a contectarlas al LED0 y LED1 respectivamente para visualizar el estado. Además, añadimos una señal **S** conectada al LED7 que se activará cuando el circuito encuentre una solución.
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-0.png)
 
 **A ↔ P**
 
 La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO). Con esta puerta podemos determinar si un escudero (0) miente (0) o si un caballero (1) dice la verdad (1), o lo que es lo mismo, si la frase dicha por cada habitante es coherente y no genera contradicciones.
 
-[IMG]
+
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-1.png)
 
 **A: P = ¬B**
 
 Para representar la ecuación de negación utilizaremos una **puerta NOT** [(+info)](TODO).
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-2.png)
 
-[Descargar circuito final en Icestudio]()
+[Descargar circuito final en Icestudio](https://github.com/Jesus89/logic-games/blob/master/knights-and-knaves/0/0.ice)
 
 ## Resolución en FPGA
 
 Para resolver el circuito le añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
 
-[IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0_test.png)
 
-[Descargar circuito de pruebas en Icestudio]()
+[Descargar circuito de pruebas en Icestudio](https://github.com/Jesus89/logic-games/blob/master/knights-and-knaves/0/0_test.ice)
 
 ## Solución
 
 Al sintetizar y descargar el circuito aparece una solución válida (0,1). Pulsando el botón Next (SW2) se encuentra otra solución válida (1,0). Al pulsar de nuevo llega al final sin encontrar más soluciones.
 
-[IMG] [IMG]
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-fpga.png)
 
 Por lo tanto tenemos dos soluciones posibles
 
