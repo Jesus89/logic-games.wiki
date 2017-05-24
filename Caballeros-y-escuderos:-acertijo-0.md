@@ -69,7 +69,7 @@ Para resolver el circuito le añadimos un bloque que comprueba todas las posibil
 
 Al sintetizar y descargar el circuito aparece una solución válida (0,1). Pulsando el botón Next (SW2) se encuentra otra solución válida (1,0). Al pulsar de nuevo llega al final sin encontrar más soluciones.
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-fpga.png)
+![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0_fpga.png)
 
 Por lo tanto tenemos dos soluciones posibles
 
