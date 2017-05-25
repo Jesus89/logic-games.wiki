@@ -14,15 +14,15 @@ Definimos Escudero = 0 y Caballero = 1 [(+info)](TODO).
 
 > **En la isla de los caballeros y los escuderos se encuentran dos habitantes: A y B.**
 
-Según el contexto del acertijo de deduce que [(+info)](TODO):
-
-A ↔ P
-<br>
-B ↔ Q
+Tenemos dos parámetros de entrada A y B.
 
 <br>
 
 > **Supóngase que A dice, «O yo soy un escudero o B es un caballero».**
+
+A dice una única frase P, por lo tanto, basado en el contexto del acertijo de deduce que [(+info)](TODO):
+
+A ↔ P
 
 Definimos la frase P como «O yo soy un escudero o B es un caballero». La frase será verdadera (1) cuando una de las dos condiciones, o las dos sean verdadera. Por tanto P será 1 cuando "A sea un escudero" **o** "B sea un caballero":
 
