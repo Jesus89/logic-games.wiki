@@ -8,3 +8,5 @@
 * [[Acertijo 2|caballeros-y-escuderos:-acertijo-2]]
 * [[Acertijo 3|caballeros-y-escuderos:-acertijo-3]]
 * [[Acertijo 4|caballeros-y-escuderos:-acertijo-4]]
+* [[Acertijo 5|caballeros-y-escuderos:-acertijo-5]]
+* [[Acertijo 6|caballeros-y-escuderos:-acertijo-6]]
