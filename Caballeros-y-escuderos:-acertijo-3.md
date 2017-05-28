@@ -1,6 +1,6 @@
 ## Enunciado
 
-> ### En la isla de los caballeros y los escuderos se encuentran dos habitantes: A y B.<br>En este caso la sentencia de A es, «Yo soy escudero, pero B no lo es». ¿Qué son A y B?
+> ### En la isla de los caballeros y los escuderos se encuentran dos habitantes: A y B. En este caso la sentencia de A es, «Yo soy escudero, pero B no lo es». ¿Qué son A y B?
 
 <br>
 
@@ -16,7 +16,7 @@ Tenemos dos parámetros de entrada A y B.
 
 > **En este caso la sentencia de A es, «Yo soy escudero, pero B no lo es».**
 
-A dice una única frase P, por lo tanto, basado en el contexto del acertijo de deduce que [(+info)](TODO):
+A dice una única frase P [(+info)](TODO):
 
 A ↔ P
 
@@ -24,17 +24,21 @@ Definimos la frase P como «Yo soy escudero, pero B no lo es». La frase será v
 
 A: P = ¬A ∧ B
 
+<br>
+
+> **¿Qué son A y B?**
+
 ## Circuito digital
 
 **Entradas y salidas**
 
-En el problema tenemos dos entradas (personajes) representados por **A y B**. Asociamos las entradas a los LEDs LED0 y LED1 respectivamente para visualizar el estado. Además, añadimos una señal **S** conectada al LED7 que se activará cuando el circuito encuentre una solución.
+Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y una señal de salida **S** (conectada a LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3-0.png)
 
 **A ↔ P**
 
-La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO). En esta puerta se asocia al personaje con su frase.
+La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3-1.png)
 
@@ -62,7 +66,9 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 Al sintetizar y descargar el circuito aparece una solución en (0,0). Pulsando Next se llega al final sin encontrar nuevas soluciones por lo que la solución (0,0) es única.
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3_fpga.png)
+| (0,0) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/000.png) |
 
 Por lo tanto tenemos que (A,B) = (0,0). **A y B son escuderos**.
 
@@ -73,3 +79,5 @@ Por lo tanto tenemos que (A,B) = (0,0). **A y B son escuderos**.
 ## Referencias
 
 * Raymond Smuyllan, *¿Cómo se llama este libro? Capítulo 3: Caballeros y Escuderos* [33] (1989) Ediciones Cátedra, S.A. [\[1\]](https://es.wikipedia.org/wiki/Raymond_Smullyan)
+
+## [[Siguiente acertijo >|caballeros-y-escuderos:-acertijo-4]]
