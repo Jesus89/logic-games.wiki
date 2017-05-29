@@ -16,7 +16,7 @@ Tenemos dos parámetros de entrada A y B.
 
 > **En este caso la sentencia de A es, «Yo soy escudero, pero B no lo es».**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -38,17 +38,17 @@ Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y u
 
 **A ↔ P**
 
-La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO).
+La operación bicondicional se implementa mediante una **puerta XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3-1.png)
 
 **A: P = ¬A ∧ B**
 
-Vamos a representar la ecuación de conjunción entre ¬A,B con una **puerta AND** [(+info)](TODO).
+Vamos a representar la ecuación de conjunción entre ¬A,B con una **puerta AND** [[(+info)|Home#and]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3-2.png)
 
-Finalmente incluimos una **puerta NOT** para definir la subecuación ¬A.
+Finalmente incluimos una **puerta NOT** [[(+info)|Home#not]] para definir la subecuación ¬A.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3-3.png)
 
@@ -56,7 +56,7 @@ Finalmente incluimos una **puerta NOT** para definir la subecuación ¬A.
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/3/img/3_test.png)
 
@@ -64,17 +64,17 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-Al sintetizar y descargar el circuito aparece una solución en (0,0). Pulsando Next se llega al final sin encontrar nuevas soluciones por lo que la solución (0,0) es única.
+Al sintetizar y descargar el circuito aparece una solución en (0, 0). Pulsando Next se llega al final sin encontrar nuevas soluciones. La solución (0, 0) es única.
 
-| (0,0) |
+| (0, 0) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/000.png) |
 
-Por lo tanto tenemos que (A,B) = (0,0). **A y B son escuderos**.
+Por lo tanto tenemos que (A, B) = (0, 0). **A y B son escuderos**.
 
 ## Conclusiones
 
-* Una **puerta AND** permite determinar si **todas las señales son activas**
+* Una **puerta AND** permite determinar si **todas las señales valen 1**
 
 ## Referencias
 
