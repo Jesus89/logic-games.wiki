@@ -96,6 +96,11 @@
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
+#### Leyes de De Morgan
+
+* *¬(A ∧ B) ↔ ¬A ∨ ¬B*
+* *¬(A ∨ B) ↔ ¬A ∧ ¬B*
+
 ## Autor
 
 * [Jesús Arroyo Torrens](https://github.com/Jesus89)
