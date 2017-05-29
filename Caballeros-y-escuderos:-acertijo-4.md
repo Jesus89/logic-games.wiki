@@ -80,7 +80,7 @@ Al sintetizar y descargar el circuito obtenemos una única solución (1, 0).
 
 | (1, 0) |
 |:-:|
-| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/100.png) |
 
 Por lo tanto tenemos que (A, B) = (1, 0). **A es caballero y B es escudero**.
 
