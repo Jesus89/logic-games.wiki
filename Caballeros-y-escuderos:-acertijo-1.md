@@ -74,7 +74,7 @@ Por lo tanto tenemos que (A, B) = (1, 1), es decir, **A y B son caballeros**.
 
 ## Conclusiones
 
-* Una **puerta OR** permite determinar si **al menos una señal es activa**
+* Una **puerta OR** permite determinar si **al menos una señal vale 1**
 
 ## Referencias
 
