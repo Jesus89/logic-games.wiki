@@ -16,11 +16,11 @@ Tenemos tres parámetros de entrada: A, B y C.
 
 > **Un extranjero pasó por allí y le preguntó a A, «¿Eres caballero o escudero?». A respondió, pero tan confusamente, que el extranjero no pudo enterarse de lo que decía.**
 
-A responde a la pregunta «¿Eres caballero o escudero?» de una forma que el extrajero no compredió. Por lo que no se puede obtener una ecuación de esta sentencia.
+A responde a la pregunta «¿Eres caballero o escudero?» de una forma que el extrajero no comprende. Por lo que no se puede obtener una ecuación de esta sentencia.
 
 <br>
 
-> **Y B le respondió: «A ha dicho que es escudero».**
+> **Entonces el extranjero preguntó a B, «¿Qué ha dicho A?». Y B le respondió: «A ha dicho que es escudero».**
 
 B dice una única frase Q [(+info)](TODO):
 
@@ -50,7 +50,7 @@ C: R = ¬B
 
 **Entradas y salidas**
 
-Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución válida.
+Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/7/img/7-0.png)
 
@@ -58,13 +58,13 @@ Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivam
 <br>
 **C ↔ R**
 
-Como tenemos dos operaciones bicondicionales utilizaremos **dos puerta XNOR** [(+info)](TODO), una para cada frase.
+Como tenemos dos operaciones bicondicionales utilizaremos **dos puerta XNOR** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/7/img/7-1.png)
 
 **B ↔ Q ∧ C ↔ R**
 
-Para encontrar una solución válida ambas sentencias deben ser coherentes. La forma de asegurar esto es mediante una **puerta AND** [(+info)](TODO).
+Para encontrar una solución válida ambas sentencias deben ser coherentes. Utilizamos una **puerta AND** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/7/img/7-2.png)
 
@@ -92,16 +92,19 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-Al sintetizar y descargar el circuito obtenemos cuatro soluciones válidas:
+Al sintetizar y descargar el circuito obtenemos dos soluciones válidas:
 
-* (0,0,1)
-* (1,0,1)
+| (0,0,1) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/001.png) |
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/7/img/7_fpga.png)
+| (1,0,1) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/101.png) |
 
 Tenemos que (A,B,C) = (?,0,1). No podemos determinar qué es A pero sí sabemos que **B es un escudero y C es un caballero**.
 
-La sentencia de B es una contradicción y siempre vale 0 puesto que asegura que A es igual a ¬A y eso es imposible (ningún habitante puede decir la frase «¿Yo soy un escudero?»).
+La sentencia de B es una contradicción y siempre vale 0 puesto que asegura que A es igual a ¬A y eso es imposible (ningún habitante puede decir la frase «Yo soy un escudero»).
 
 ## Conclusiones
 
@@ -110,3 +113,5 @@ La sentencia de B es una contradicción y siempre vale 0 puesto que asegura que 
 ## Referencias
 
 * Raymond Smuyllan, *¿Cómo se llama este libro? Capítulo 3: Caballeros y Escuderos* [26] (1989) Ediciones Cátedra, S.A. [\[1\]](https://es.wikipedia.org/wiki/Raymond_Smullyan)
+
+## [[Siguiente acertijo >|caballeros-y-escuderos:-acertijo-8]]
