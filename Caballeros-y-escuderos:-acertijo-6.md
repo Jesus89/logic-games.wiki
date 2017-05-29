@@ -40,7 +40,7 @@ B dice una única frase Q [(+info)](TODO):
 
 B ↔ Q
 
-La sentencia Q afirma que A y C son del mismo tipo. Por lo tanto:
+La sentencia Q afirma que A y C son del mismo tipo:
 
 B: Q = (A ↔ C)
 
@@ -52,7 +52,7 @@ B: Q = (A ↔ C)
 
 **Entradas y salidas**
 
-Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución válida.
+Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y una señal de salida **S** (conectada a LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6-0.png)
 
@@ -94,20 +94,25 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-Al sintetizar y descargar el circuito obtenemos cuatro soluciones válidas:
+Al sintetizar y descargar el circuito obtenemos dos soluciones válidas:
 
-* (1,0,0)
-* (0,1,0)
+| (1,0,0) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/100.png) |
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6_fpga.png)
+| (0,1,0) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
 Tenemos que (A,B,C) = (?,?,0). No podemos determinar qué son A y B pero sí sabemos que **C es un escudero**.
 
 ## Conclusiones
 
 * Para **n sentencias** utilizamos **n puertas XNOR**
-* Una **puerta AND** permite validar que **todas las señales son activas**
+* Una **puerta AND** permite validar que **todas las señales son 1**
 
 ## Referencias
 
 * Raymond Smuyllan, *¿Cómo se llama este libro? Capítulo 3: Caballeros y Escuderos* [34] (1989) Ediciones Cátedra, S.A. [\[1\]](https://es.wikipedia.org/wiki/Raymond_Smullyan)
+
+## [[Siguiente acertijo >|caballeros-y-escuderos:-acertijo-7]]
