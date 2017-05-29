@@ -16,7 +16,7 @@ Tenemos dos parámetros de entrada A y B.
 
 > **A dice «B es un escudero».**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -38,13 +38,13 @@ Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y u
 
 **A ↔ P**
 
-La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO). Con esta puerta podemos determinar si un escudero (0) miente (0) o si un caballero (1) dice la verdad (1), o lo que es lo mismo, si la frase dicha por cada habitante es coherente y no genera contradicciones.
+La operación bicondicional se implementa mediante una **puerta XNOR** [[(+info)|Home#xnor]]. Con esta puerta podemos determinar si un escudero (0) miente (0) o si un caballero (1) dice la verdad (1), o lo que es lo mismo, si la frase dicha por cada habitante es coherente y no genera contradicciones.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-1.png)
 
 **A: P = ¬B**
 
-Vamos a representar la ecuación de negación con una **puerta NOT** [(+info)](TODO).
+Vamos a representar la ecuación de negación con una **puerta NOT** [[(+info)|Home#not]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0-2.png)
 
@@ -52,7 +52,7 @@ Vamos a representar la ecuación de negación con una **puerta NOT** [(+info)](T
 
 ## Resolución en FPGA
 
-Para resolver el circuito le añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito le añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/0/img/0_test.png)
 
@@ -60,27 +60,27 @@ Para resolver el circuito le añadimos un bloque que comprueba todas las posibil
 
 ## Solución
 
-Al sintetizar y descargar el circuito aparece una solución válida (0,1). Pulsando el botón Next (SW2) se encuentra otra solución válida (1,0). Al pulsar de nuevo llega al final sin encontrar más soluciones.
+Al sintetizar y descargar el circuito aparece una solución válida (0, 1). Pulsando el botón Next (SW2) se encuentra otra solución válida (1, 0). Al pulsar de nuevo llega al final sin encontrar más soluciones.
 
 Por lo tanto tenemos dos soluciones posibles:
 
-| (0,1) |
+| (0, 1) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
-| (1,0) |
+| (1, 0) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/100.png) |
 
-* (A,B) = (0,1). A es escudero y B es caballero
-* (A,B) = (1,0). A es caballero y B es escudero
+* (A, B) = (0, 1). A es escudero y B es caballero
+* (A, B) = (1, 0). A es caballero y B es escudero
 
 En base a estos resultados lo único que podemos afirmar es que **A y B son de distinto tipo**.
 
 ## Conclusiones
 
 * Una **puerta XNOR** es un **comparador de igualdad**
-* Una **puerta NOT** es un **inversor del valor de entrada**
+* Una **puerta NOT** es un **inversor de la señal de entrada**
 
 ## Referencias
 
