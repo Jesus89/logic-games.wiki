@@ -43,13 +43,19 @@ B: Q = (A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C)
 
 <br>
 
+Deben ser coherentes ambas sentencias:
+
+A ↔ P ∧ B ↔ Q
+
+<br>
+
 > **¿Qué son A, B, C?**
 
 ## Circuito digital
 
 **Entradas y salidas**
 
-Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución válida.
+Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-0.png)
 
@@ -57,25 +63,25 @@ Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivam
 <br>
 **B ↔ Q**
 
-Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [(+info)](TODO), una para cada frase.
+Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-1.png)
 
 **A ↔ P ∧ B ↔ Q**
 
-Para encontrar una solución válida ambas sentencias deben ser coherentes. La forma de asegurar esto es mediante una **puerta AND** [(+info)](TODO).
+Esta ecuación se representa mediante una **puerta AND** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-2.png)
 
 **A: P = ¬A ∧ ¬B ∧ ¬C = ¬(A ∨ B ∨ C)**
 
-La frase P se puede representar de dos formas. Vamos a utilizar la más simplificada empleando una **puerta NOR** [(+info)](TODO) de 3 bit. Ésta puerta sólo se activa cuando todas las entradas son cero.
+La frase P se puede representar de dos formas. Vamos a utilizar la más simplificada empleando una **puerta NOR** [(+info)](TODO) de 3 bit.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-3.png)
 
 **B: Q = (A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C)**
 
-La sentencia Q se representa con un **bloque ONE-1** [(+info)](TODO).
+La sentencia Q se representa con un **bloque ONE 1** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-4.png)
 
@@ -93,15 +99,19 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 Al sintetizar y descargar el circuito aparece una única solución (0,1,0).
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9_fpga.png)
+| (0,1,0) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
-Tenemos que (A,B,C) = (0,1,0), luego, **A es un escudero, B es un caballero y C es otro escudero**.
+Tenemos que (A,B,C) = (0,1,0), luego **A es un escudero, B es un caballero y C es otro escudero**.
 
 ## Conclusiones
 
-* Una **puerta NOR** sólo se activa si **todas sus entradas están desactivadas**
+* Una **puerta NOR** sólo se activa si **todas sus entradas son 0**
 * Una **puerta NOR de 3 bit** tiene el mismo comportamiento que una **NOR de 2 bit**
 
 ## Referencias
 
 * Raymond Smuyllan, *¿Cómo se llama este libro? Capítulo 3: Caballeros y Escuderos* [31] (1989) Ediciones Cátedra, S.A. [\[1\]](https://es.wikipedia.org/wiki/Raymond_Smullyan)
+
+## [[Siguiente acertijo >|caballeros-y-escuderos:-acertijo-10]]
