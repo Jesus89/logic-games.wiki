@@ -38,6 +38,12 @@ B: Q = (¬A ∧ B ∧ C) ∨ (A ∧ ¬B ∧ C) ∨ (A ∧ B ∧ ¬C)
 
 <br>
 
+Deben ser coherentes ambas sentencias:
+
+A ↔ P ∧ B ↔ Q
+
+<br>
+
 > **¿Puede determinarse lo que es B? ¿Puede determinarse lo que es C?**
 
 
@@ -45,7 +51,7 @@ B: Q = (¬A ∧ B ∧ C) ∨ (A ∧ ¬B ∧ C) ∨ (A ∧ B ∧ ¬C)
 
 **Entradas y salidas**
 
-Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución válida.
+Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/10/img/10-0.png)
 
@@ -53,13 +59,13 @@ Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivam
 <br>
 **B ↔ Q**
 
-Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [(+info)](TODO), una para cada frase.
+Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/10/img/10-1.png)
 
 **A ↔ P ∧ B ↔ Q**
 
-Para encontrar una solución válida ambas sentencias deben ser coherentes. La forma de asegurar esto es mediante una **puerta AND** [(+info)](TODO).
+Esta ecuación se representa mediante una **puerta AND** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/10/img/10-2.png)
 
@@ -75,7 +81,7 @@ La frase P se puede representar de dos formas. Vamos a utilizar la más simplifi
 
 [Descargar circuito en Icestudio](https://github.com/Jesus89/logic-games/blob/master/knights-and-knaves/10/10.ice)
 
-La sentencia Q se representa con un **bloque ONE-0** [(+info)](TODO). Éste bloque, implementado con **puertas AND y OR de 3 bit** detecta si sólamente una de las entradas es 0.
+La sentencia Q se representa con un **bloque ONE 0** [(+info)](TODO). Éste bloque, implementado con **puertas AND y OR de 3 bit** detecta si sólamente una de las entradas es 0.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/10/img/10-5.png)
 
@@ -93,10 +99,13 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 Al sintetizar y descargar el circuito obtenemos dos soluciones válidas:
 
-* (0,0,1)
-* (0,1,1)
+| (0,0,1) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/001.png) |
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/10/img/10_fpga.png)
+| (0,1,1) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/011.png) |
 
 Por lo tanto (A,B,C) = (0,?,1), es decir **no podemos afirmar lo que es B** pero sabemos que **A es un escudero y C es un caballero**.
 
