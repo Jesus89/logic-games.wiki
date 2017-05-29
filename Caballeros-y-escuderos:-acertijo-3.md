@@ -74,7 +74,7 @@ Por lo tanto tenemos que (A, B) = (0, 0). **A y B son escuderos**.
 
 ## Conclusiones
 
-* Una **puerta AND** permite determinar si **todas las señales valen 1**
+* Una **[[puerta AND|Home#and]]** permite determinar si **todas las señales valen 1**
 
 ## Referencias
 
