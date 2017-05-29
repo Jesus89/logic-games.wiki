@@ -38,7 +38,7 @@ A: P = ¬A ∨ ¬B = ¬(A ∧ B)
 
 **Entradas y salidas**
 
-Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución válida.
+Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y una señal de salida **S** (conectada a LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4'-0.png)
 
@@ -56,7 +56,7 @@ La primera sentencia se representa con **una puerta OR** y **dos puertas NOT** [
 
 [Descargar circuito en Icestudio](https://github.com/Jesus89/logic-games/blob/master/knights-and-knaves/4/4'.ice)
 
-También podemos representar la segunda sentencia equivalente, en este caso con una **puerta NAND** [(+info)](TODO). Esta puerta permite detectar si al menos una entrada no está activada.
+También podemos representar la segunda sentencia equivalente, en este caso con una **puerta NAND** [(+info)](TODO).
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4-2.png)
 
@@ -72,16 +72,17 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-
 Al sintetizar y descargar el circuito obtenemos una única solución (1,0).
 
-![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4_fpga.png)
+| (1,0) |
+|:-:|
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
 Por lo tanto tenemos que (A,B) = (1,0). **A es caballero y B es escudero**.
 
 ## Conclusiones
 
-* Una **puerta NAND** permite determinar si **al menos una entrada no está activada**
+* Una **puerta NAND** permite determinar si **al menos una entrada es 0**
 * Las **Leyes de De Morgan** indican que:
 
   * *¬(A ∧ B) ↔ ¬A ∨ ¬B*
@@ -90,3 +91,5 @@ Por lo tanto tenemos que (A,B) = (1,0). **A es caballero y B es escudero**.
 ## Referencias
 
 * Raymond Smuyllan, *¿Cómo se llama este libro? Capítulo 3: Caballeros y Escuderos* [28] (1989) Ediciones Cátedra, S.A. [\[1\]](https://es.wikipedia.org/wiki/Raymond_Smullyan)
+
+## [[Siguiente acertijo >|caballeros-y-escuderos:-acertijo-5]]
