@@ -79,8 +79,8 @@ En base a estos resultados lo único que podemos afirmar es que **A y B son de d
 
 ## Conclusiones
 
-* Una **puerta XNOR** es un **comparador de igualdad**
-* Una **puerta NOT** es un **inversor de la señal de entrada**
+* Una **[[puerta XNOR|Home#xnor]]** es un **comparador de igualdad**
+* Una **[[puerta NOT|Home#not]]** es un **inversor de la señal de entrada**
 
 ## Referencias
 
