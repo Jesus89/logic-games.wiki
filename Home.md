@@ -11,8 +11,9 @@
 | Negación | ¬ | no | NOT
 | Conjunción | ∧ | y | AND
 | Disyunción | ∨ | o | OR
-| Disyunción opuesta | ↓ | ni... ni | NOR
 | Disyunción exclusiva | ⊕ | o bien... o bien | XOR
+| Conjunción opuesta | ↑ | no... y | NAND
+| Disyunción opuesta | ↓ | ni... ni | NOR
 | Bicondicional | ↔ | si y sólo si | XNOR
 | Condicional | → | si... entonces | NOT + AND
 
