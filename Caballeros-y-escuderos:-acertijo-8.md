@@ -112,7 +112,7 @@ Al sintetizar y descargar el circuito obtenemos dos soluciones válidas:
 
 | (1, 0, 1) |
 |:-:|
-| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/011.png) |
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/101.png) |
 
 Tenemos que (A, B, C) = (?, 0, 1). No podemos determinar qué es A pero sí sabemos que **B es un escudero y C es un caballero**.
 
