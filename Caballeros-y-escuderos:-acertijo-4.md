@@ -16,7 +16,7 @@ Tenemos dos parámetros de entrada A y B.
 
 > **A dice: «Uno al menos de nosotros es escudero».**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -25,7 +25,7 @@ La sentencia P se puede expresar de dos formas equivalentes:
 * «O A es escudero o B es escudero»: ¬A ∨ ¬B
 * «A y B no son ambos caballeros»: ¬(A ∧ B)
 
-Esta relación en álgebra binaria es de hecho una de las **Leyes de De Morgan**. Estas reglas indican que:
+Esta relación en álgebra binaria es de hecho una de las **Leyes de De Morgan**. Estas leyes indican que:
 
 * *¬(A ∧ B) ↔ ¬A ∨ ¬B*
 * *¬(A ∨ B) ↔ ¬A ∧ ¬B*
@@ -33,6 +33,10 @@ Esta relación en álgebra binaria es de hecho una de las **Leyes de De Morgan**
 Por lo tanto podemos definir P de dos formas:
 
 A: P = ¬A ∨ ¬B = ¬(A ∧ B)
+
+<br>
+
+> **¿Qué son A y B?**
 
 ## Circuito digital
 
@@ -44,19 +48,19 @@ Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y u
 
 **A ↔ P**
 
-La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO).
+La operación bicondicional se implementa mediante una **puerta XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4'-1.png)
 
 **A: P = ¬A ∨ ¬B = ¬(A ∧ B)**
 
-La primera sentencia se representa con **una puerta OR** y **dos puertas NOT** [(+info)](TODO).
+La primera sentencia se representa con una **puerta OR** [[(+info)|Home#or]] y **dos puertas NOT** [[(+info)|Home#not]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4'-2.png)
 
 [Descargar circuito en Icestudio](https://github.com/Jesus89/logic-games/blob/master/knights-and-knaves/4/4'.ice)
 
-También podemos representar la segunda sentencia equivalente, en este caso con una **puerta NAND** [(+info)](TODO).
+También podemos representar la segunda sentencia equivalente, en este caso con una **puerta NAND** [[(+info)|Home#nand]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4-2.png)
 
@@ -64,7 +68,7 @@ También podemos representar la segunda sentencia equivalente, en este caso con 
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/4/img/4_test.png)
 
@@ -72,18 +76,18 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-Al sintetizar y descargar el circuito obtenemos una única solución (1,0).
+Al sintetizar y descargar el circuito obtenemos una única solución (1, 0).
 
-| (1,0) |
+| (1, 0) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
-Por lo tanto tenemos que (A,B) = (1,0). **A es caballero y B es escudero**.
+Por lo tanto tenemos que (A, B) = (1, 0). **A es caballero y B es escudero**.
 
 ## Conclusiones
 
-* Una **puerta NAND** permite determinar si **al menos una entrada es 0**
-* Las **Leyes de De Morgan** indican que:
+* Una **[[puerta NAND|Home#nand]]** permite determinar si **al menos una entrada vale 0**
+* Las **[[Leyes de De Morgan|Home#leyes-de-de-morgan]]** indican que:
 
   * *¬(A ∧ B) ↔ ¬A ∨ ¬B*
   * *¬(A ∨ B) ↔ ¬A ∧ ¬B*
