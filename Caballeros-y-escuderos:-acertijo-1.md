@@ -16,7 +16,7 @@ Tenemos dos parámetros de entrada A y B.
 
 > **Supóngase que A dice, «O yo soy un escudero o B es un caballero».**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -38,17 +38,17 @@ Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y u
 
 **A ↔ P**
 
-La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO).
+La operación bicondicional se implementa mediante una **puerta XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/1/img/1-1.png)
 
 **A: P = ¬A ∨ B**
 
-Vamos a representar la ecuación de disyunción entre ¬A,B con una **puerta OR** [(+info)](TODO).
+Vamos a representar la ecuación de disyunción entre ¬A,B con una **puerta OR** [[(+info)|Home#or]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/1/img/1-2.png)
 
-También incluimos una **puerta NOT** [(+info)](TODO) para definir la subecuación ¬A.
+También incluimos una **puerta NOT** [[(+info)|Home#not]] para definir la subecuación ¬A.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/1/img/1-3.png)
 
@@ -56,7 +56,7 @@ También incluimos una **puerta NOT** [(+info)](TODO) para definir la subecuaci�
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/1/img/1_test.png)
 
@@ -66,11 +66,11 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 Al sintetizar y descargar el circuito aparece una única solución:
 
-| (1,1) |
+| (1, 1) |
 |:-:|
-| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/011.png) |
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/110.png) |
 
-Por lo tanto tenemos que (A,B) = (1,1), es decir, **A y B son caballeros**.
+Por lo tanto tenemos que (A, B) = (1, 1), es decir, **A y B son caballeros**.
 
 ## Conclusiones
 
