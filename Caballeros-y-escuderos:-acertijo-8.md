@@ -22,7 +22,7 @@ Igual que en el caso anterior, la respuesta de A no se comprende por lo que no g
 
 > **Entonces el extranjero pregunta a B, «¿Qué ha dicho A?». Y B replica, «A ha dicho que hay un caballero entre nosotros».**
 
-B dice una única frase Q [(+info)](TODO):
+B dice una única frase Q [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 B ↔ Q
 
@@ -34,13 +34,19 @@ B: Q = (A ↔ (A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C
 
 > **Y C por su parte dice, «¡No creas a B, que está mintiendo!».**
 
-C dice una única frase R [(+info)](TODO):
+C dice una única frase R [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 C ↔ R
 
 La sentencia R afirma que B está mintiendo, es decir, B es un escudero:
 
 C: R = ¬B
+
+<br>
+
+Deben ser coherentes ambas sentencias:
+
+B ↔ Q ∧ C ↔ R
 
 <br>
 
@@ -58,19 +64,19 @@ Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivam
 <br>
 **C ↔ R**
 
-Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [(+info)](TODO).
+Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/8/img/8-1.png)
 
 **B ↔ Q ∧ C ↔ R**
 
-Esta ecuación se representa mediante una **puerta AND** [(+info)](TODO).
+Esta ecuación se representa mediante una **puerta AND** [[(+info)|Home#and]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/8/img/8-2.png)
 
 **B: Q = (A ↔ (A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C))**
 
-La sentencia Q se representa con una **puerta XNOR** [(+info)](TODO) y  una **operación combinacinal compleja**. Esta operación se ha encapsulado en el bloque combinacional **ONE 1** con 3 entradas y una salida.
+La sentencia Q se representa con una **puerta XNOR** y  una **operación combinacional compleja**. Esta operación se ha encapsulado en el bloque combinacional **ONE 1** con 3 entradas y una salida.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/8/img/8-3.png)
 
@@ -82,7 +88,7 @@ En la implementación del bloque **ONE 1**, que detecta cuándo hay una y sólo 
 
 **C: R = ¬B**
 
-La sentencia R se representa con otra **puerta NOT** [(+info)](TODO) sobre la señal B.
+La sentencia R se representa con otra **puerta NOT** [[(+info)|Home#not]] sobre la señal B.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/8/img/8-5.png)
 
@@ -90,7 +96,7 @@ La sentencia R se representa con otra **puerta NOT** [(+info)](TODO) sobre la se
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/8/img/8_test.png)
 
@@ -100,17 +106,15 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 Al sintetizar y descargar el circuito obtenemos dos soluciones válidas:
 
-| (0,0,1) |
+| (0, 0, 1) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/001.png) |
 
-| (1,0,1) |
+| (1, 0, 1) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/011.png) |
 
-Tenemos que (A,B,C) = (?,0,1). No podemos determinar qué es A pero sí sabemos que **B es un escudero y C es un caballero**.
-
-Esta vez no aparece ningua contradicción en el enunciado, y aunque el resultado es el mismo que en el caso anterior la descripción del problema es más compleja.
+Tenemos que (A, B, C) = (?, 0, 1). No podemos determinar qué es A pero sí sabemos que **B es un escudero y C es un caballero**.
 
 ## Conclusiones
 
