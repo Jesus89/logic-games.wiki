@@ -16,7 +16,7 @@ Tenemos dos parámetros de entrada A y B.
 
 > **A dice, «O yo soy un escudero o en caso contrario dos más dos es igual a cinco».**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -38,17 +38,17 @@ Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y u
 
 **A ↔ P**
 
-La operación bicondicional se implementa mediante una **puerta XNOR** [(+info)](TODO).
+La operación bicondicional se implementa mediante una **puerta XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/2/img/2-1.png)
 
 **A: P = ¬A ∨ 0**
 
-Vamos a representar la ecuación de disyunción entre ¬A,0 con una **puerta OR** [(+info)](TODO).
+Vamos a representar la ecuación de disyunción entre ¬A,0 con una **puerta OR** [[(+info)|Home#or]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/2/img/2-2.png)
 
-Incluimos una **puerta NOT** para definir la subecuación ¬A.
+Incluimos una **puerta NOT** [[(+info)|Home#not]] para definir la subecuación ¬A.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/2/img/2-3.png)
 
@@ -60,7 +60,7 @@ Finalmente añadimos un **0 lógico** para representar la segunda codición de l
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/2/img/2_test.png)
 
@@ -68,11 +68,11 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-Al sintetizar y descargar el circuito el contador llega al final con la señal **S** (LED7) apagado.
+Al sintetizar y descargar el circuito contador llega al final con la señal **S apagada**.
 
 | No existen soluciones |
 |:-:|
-| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/n011.png) |
+| ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/n110.png) |
 
 El enunciado es imposible ya que contiene una contradicción (A ↔ ¬A). Ningún habitante puede decir «Yo soy un escudero». Esto significa que **el enunciado está incorrectamente planteado**.
 
