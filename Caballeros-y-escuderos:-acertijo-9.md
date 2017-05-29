@@ -16,7 +16,7 @@ Tenemos tres parámetros de entrada: A, B y C.
 
 > **A dice «Todos nosotros somos escuderos».**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -25,7 +25,7 @@ La frase P se puede representar de dos maneras:
 * «Todos nosotros somos escuderos»: ¬A ∧ ¬B ∧ ¬C
 * «No hay ningún caballero»: ¬(A ∨ B ∨ C)
 
-De nuevo aparece una de las **Leyes de De Morgan** [(+info)](TODO) por lo que la ecuación se puede representar de la siguiente forma:
+De nuevo aparece una de las **Leyes de De Morgan** [[(+info)|Home#leyes-de-de-morgan]]: por lo que la ecuación se puede representar de la siguiente forma:
 
 A: P = ¬A ∧ ¬B ∧ ¬C = ¬(A ∨ B ∨ C)
 
@@ -33,7 +33,7 @@ A: P = ¬A ∧ ¬B ∧ ¬C = ¬(A ∨ B ∨ C)
 
 > **B continúa diciendo «Uno de nosotros, y sólo uno es un caballero».**
 
-B dice una única frase Q [(+info)](TODO):
+B dice una única frase Q [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 B ↔ Q
 
@@ -63,25 +63,25 @@ Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivam
 <br>
 **B ↔ Q**
 
-Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [(+info)](TODO).
+Como tenemos dos operaciones bicondicionales utilizaremos **dos puertas XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-1.png)
 
 **A ↔ P ∧ B ↔ Q**
 
-Esta ecuación se representa mediante una **puerta AND** [(+info)](TODO).
+Esta ecuación se representa mediante una **puerta AND** [[(+info)|Home#and]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-2.png)
 
 **A: P = ¬A ∧ ¬B ∧ ¬C = ¬(A ∨ B ∨ C)**
 
-La frase P se puede representar de dos formas. Vamos a utilizar la más simplificada empleando una **puerta NOR** [(+info)](TODO) de 3 bit.
+La frase P se puede representar de dos formas. Vamos a utilizar la más simplificada empleando una **puerta NOR** [[(+info)|Home#xnor]] de 3 bit.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-3.png)
 
 **B: Q = (A ∧ ¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C)**
 
-La sentencia Q se representa con un **bloque ONE 1** [(+info)](TODO).
+La sentencia Q se representa con un **bloque ONE 1** [[(+info)|Caballeros-y-escuderos:-acertijo-8#circuito-digital]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9-4.png)
 
@@ -89,7 +89,7 @@ La sentencia Q se representa con un **bloque ONE 1** [(+info)](TODO).
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/9/img/9_test.png)
 
@@ -97,17 +97,17 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 ## Solución
 
-Al sintetizar y descargar el circuito aparece una única solución (0,1,0).
+Al sintetizar y descargar el circuito aparece una única solución (0, 1, 0).
 
-| (0,1,0) |
+| (0, 1, 0) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
-Tenemos que (A,B,C) = (0,1,0), luego **A es un escudero, B es un caballero y C es otro escudero**.
+Tenemos que (A, B, C) = (0, 1, 0), luego **A es un escudero, B es un caballero y C es otro escudero**.
 
 ## Conclusiones
 
-* Una **puerta NOR** sólo se activa si **todas sus entradas son 0**
+* Una **[[puerta NOR|Home#nor]]** sólo se activa si **todas sus entradas valen 0**
 * Una **puerta NOR de 3 bit** tiene el mismo comportamiento que una **NOR de 2 bit**
 
 ## Referencias
