@@ -16,7 +16,7 @@ Tenemos tres parámetros de entrada: A, B y C.
 
 > **A dice «B es un escudero»**
 
-A dice una única frase P [(+info)](TODO):
+A dice una única frase P [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 A ↔ P
 
@@ -36,7 +36,7 @@ A ↔ P ∧ B ↔ Q
 
 > **B dice «A y C son del mismo tipo».**
 
-B dice una única frase Q [(+info)](TODO):
+B dice una única frase Q [[(+info)|Caballeros-y-escuderos:-introducción#descripción-formal]]:
 
 B ↔ Q
 
@@ -52,7 +52,7 @@ B: Q = (A ↔ C)
 
 **Entradas y salidas**
 
-Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y una señal de salida **S** (conectada a LED7) que se activará cuando el circuito encuentre una solución.
+Añadimos las entradas **A, B y C** (conectadas a LED0, LED1 y LED2, respectivamente) y una señal de salida **S** (conectada al LED7) que se activará cuando el circuito encuentre una solución.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6-0.png)
 
@@ -60,25 +60,25 @@ Añadimos las entradas **A y B** (conectadas a LED0 y LED1, respectivamente) y u
 <br>
 **B ↔ Q**
 
-Como tenemos dos operaciones bicondicionales utilizaremos **dos puerta XNOR** [(+info)](TODO), una para cada frase.
+Como tenemos dos operaciones bicondicionales utilizaremos **dos puerta XNOR** [[(+info)|Home#xnor]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6-1.png)
 
 **A ↔ P ∧ B ↔ Q**
 
-Para encontrar una solución válida ambas sentencias deben ser coherentes. La forma de asegurar esto es mediante una **puerta AND** [(+info)](TODO).
+Para encontrar una solución válida ambas sentencias deben ser coherentes. La forma de asegurar esto es mediante una **puerta AND** [[(+info)|Home#and]].
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6-2.png)
 
 **A: P = ¬B**
 
-La sentencia P se representa con una **puerta NOT** [(+info)](TODO) sobre la señal B.
+La sentencia P se representa con una **puerta NOT** [[(+info)|Home#not]] sobre la señal B.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6-3.png)
 
 **B: Q = (A ↔ C)**
 
-La sentencia Q se representa con una **puerta XNOR** [(+info)](TODO) entre las señales A y C.
+La sentencia Q se representa con una **puerta XNOR** [[(+info)|Home#xnor]] entre las señales A y C.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6-4.png)
 
@@ -86,7 +86,7 @@ La sentencia Q se representa con una **puerta XNOR** [(+info)](TODO) entre las s
 
 ## Resolución en FPGA
 
-Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [(+info)](TODO). Sintetizamos este circuito en la FPGA.
+Para resolver el circuito añadimos un bloque que comprueba todas las posibilidades y encuentra la solución o soluciones correctas [[(+info)|Caballeros-y-escuderos:-introducción#circuito-de-pruebas]]. Sintetizamos este circuito en la FPGA.
 
 ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/6/img/6_test.png)
 
@@ -96,20 +96,20 @@ Para resolver el circuito añadimos un bloque que comprueba todas las posibilida
 
 Al sintetizar y descargar el circuito obtenemos dos soluciones válidas:
 
-| (1,0,0) |
+| (1, 0, 0) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/100.png) |
 
-| (0,1,0) |
+| (0, 1, 0) |
 |:-:|
 | ![](https://github.com/Jesus89/logic-games/raw/master/knights-and-knaves/FPGA/icezum/010.png) |
 
-Tenemos que (A,B,C) = (?,?,0). No podemos determinar qué son A y B pero sí sabemos que **C es un escudero**.
+Tenemos que (A, B, C) = (?, ?, 0). No podemos determinar qué son A y B pero sí sabemos que **C es un escudero**.
 
 ## Conclusiones
 
 * Para **n sentencias** utilizamos **n puertas XNOR**
-* Una **puerta AND** permite validar que **todas las señales son 1**
+* Una **[[puerta AND|Home#and]]** permite validar que **todas las señales valen 1**
 
 ## Referencias
 
